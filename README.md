@@ -68,3 +68,18 @@ Static analysis findings require manual review. AI-generated explanations may co
 ## Vision
 
 To build an intelligent software engineering platform that helps developers understand, maintain and improve software through artificial intelligence.
+
+## Application Screenshots
+
+### Repository Intelligence Dashboard
+
+![Dashboard](dashboard.png)
+
+### Interactive Knowledge Graph
+
+![Knowledge Graph](knowledge-graph.png)
+
+### Generative AI Assistant
+
+![AI Assistant](ai-assistant.png)
+
