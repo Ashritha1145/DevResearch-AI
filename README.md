@@ -82,4 +82,12 @@ To build an intelligent software engineering platform that helps developers unde
 ### Generative AI Assistant
 
 ![AI Assistant](ai-assistant.png)
+## 🌐 Project Links
+
+- [Project Website](https://ashritha1145.github.io/DevResearch-AI/)
+- [GitHub Repository](https://github.com/Ashritha1145/DevResearch-AI)
+- [Local AI Dashboard](http://127.0.0.1:8001/api/repository/demo)
+
+> The AI dashboard requires the backend to be
+> running locally. It is not hosted publicly.
 
