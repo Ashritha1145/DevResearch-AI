@@ -64,3 +64,65 @@ def application_info():
             "Repository Structure Analysis"
         ]
     }
+
+
+# DEVRESEARCH_CLOUD_SECURITY
+import os
+import base64
+import secrets
+from fastapi import Request
+from fastapi.responses import JSONResponse
+
+CLOUD_MODE = os.getenv("DEVRESEARCH_CLOUD") == "1"
+CLOUD_PASSWORD = os.getenv("DEVRESEARCH_PASSWORD", "")
+CLOUD_ORIGIN = os.getenv("DEVRESEARCH_PUBLIC_ORIGIN", "").rstrip("/")
+
+if CLOUD_MODE:
+    if len(CLOUD_PASSWORD) < 24:
+        raise RuntimeError("A strong cloud password is required")
+    if not CLOUD_ORIGIN.startswith("https://"):
+        raise RuntimeError("An HTTPS public origin is required")
+
+
+@app.middleware("http")
+async def cloud_security(request: Request, call_next):
+    if not CLOUD_MODE:
+        return await call_next(request)
+
+    origin = request.headers.get("origin")
+    if origin and origin != CLOUD_ORIGIN:
+        return JSONResponse(
+            {"detail": "Origin not allowed"},
+            status_code=403
+        )
+
+    expected = base64.b64encode(
+        ("admin:" + CLOUD_PASSWORD).encode()
+    )
+
+    scheme, _, supplied = request.headers.get(
+        "authorization", ""
+    ).partition(" ")
+
+    if (
+        scheme.lower() != "basic"
+        or not secrets.compare_digest(
+            supplied.encode(), expected
+        )
+    ):
+        return JSONResponse(
+            {"detail": "Authentication required"},
+            status_code=401,
+            headers={
+                "WWW-Authenticate": 'Basic realm="DevResearch AI"',
+                "Cache-Control": "no-store"
+            }
+        )
+
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Cache-Control"] = "no-store"
+
+    return response
