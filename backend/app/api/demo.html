@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevResearch AI</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#e5eaf4;font:16px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px 20px}h1{color:#8ab8ff;margin-bottom:0}p{color:#aab8cb}section{background:#192438;padding:20px;border:1px solid #30405a;border-radius:12px;margin:18px 0}label{display:block;margin:10px 0 6px}input{width:100%;background:#111a29;color:#fff;border:1px solid #52617a;border-radius:8px;padding:12px;font:inherit}button{background:#2563eb;color:white;border:0;border-radius:8px;padding:12px 18px;font:inherit;cursor:pointer;margin-top:12px}button:disabled{opacity:.5}#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.stat{background:#111a29;padding:14px;border-radius:8px;color:#aab8cb}.stat strong{display:block;color:#a7c8ff;font-size:25px;margin-top:5px}pre{background:#111a29;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}article{border-top:1px solid #30405a;padding:12px 0}#status{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#aab8cb}
+</style><style id="kg-style">
+.kg-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.kg-controls>div{min-width:0}.kg-controls select{width:100%;background:#111a29;color:#fff;border:1px solid #52617a;border-radius:8px;padding:12px;font:inherit}#kg-canvas{overflow:auto;max-height:600px;background:#0d1524;border:1px solid #30405a;border-radius:10px;margin:12px 0}#kg-svg{display:block;max-width:none}.kg-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:10px}#kg-message{color:#aab8cb;margin-top:12px}.kg-node{cursor:pointer}.kg-node:focus rect,.kg-node:hover rect{stroke:#fff;stroke-width:2.5}#kg-details{overflow-wrap:anywhere}#kg-details button{display:block;text-align:left;max-width:100%;overflow-wrap:anywhere;background:#263951;margin:5px 0;padding:7px 12px;font-size:14px}.kg-details-list{max-height:240px;overflow:auto}@media(max-width:650px){.kg-controls{grid-template-columns:1fr}}
+</style>
+<style id="dr-polish-style">
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+}
+body {
+    background: #0b1220;
+    color: #edf2fc;
+    font-family: system-ui, sans-serif;
+}
+main {
+    max-width: 1500px;
+    margin: 0 0 0 230px;
+    padding: 28px 32px 50px;
+}
+section {
+    background: #131f31;
+    border: 1px solid #2b3c55;
+    border-radius: 15px;
+    padding: 24px;
+    margin: 20px 0;
+}
+h1 {
+    font-size: 34px;
+    color: #91bbff;
+}
+h2 {
+    font-size: 21px;
+}
+button {
+    font-weight: 600;
+    background: #2563eb;
+}
+button:not(:disabled):hover {
+    filter: brightness(1.15);
+}
+#dr-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 230px;
+    box-sizing: border-box;
+    background: #101a2a;
+    border-right: 1px solid #26364d;
+    padding: 26px 17px;
+    overflow: auto;
+    z-index: 10;
+}
+#dr-sidebar strong {
+    font-size: 21px;
+    color: #91bbff;
+}
+#dr-sidebar small {
+    display: block;
+    color: #94a3b8;
+    margin: 10px 0 30px;
+}
+#dr-sidebar a {
+    display: block;
+    color: #c7d5e9;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 5px 0;
+}
+#dr-sidebar a:hover {
+    background: #20334e;
+    color: white;
+}
+#stats {
+    grid-template-columns:
+        repeat(auto-fit,minmax(128px,1fr));
+}
+.stat {
+    background: #0e192a;
+    border: 1px solid #2b3c55;
+    padding: 16px;
+}
+.stat strong {
+    color: #91bbff;
+    font-size: 28px;
+}
+pre {
+    background: #0b1423;
+    max-height: 440px;
+    overflow: auto;
+}
+#kg-canvas {
+    max-height: 720px;
+}
+@media(max-width:850px) {
+    #dr-sidebar {
+        position: sticky;
+        width: auto;
+        display: flex;
+        overflow: auto;
+        white-space: nowrap;
+        padding: 8px;
+    }
+    #dr-sidebar small {
+        display: none;
+    }
+    main {
+        margin: 0;
+        padding: 15px;
+    }
+}
+</style>
+</head><body>
+<nav id="dr-sidebar">
+<strong>DevResearch AI</strong>
+<small>Intelligence Workspace</small>
+<a href="#dr-overview">Repository Overview</a>
+<a href="#graph-explorer">Knowledge Graph</a>
+<a href="#dr-search">Semantic Search &amp; AI</a>
+<a href="#dr-verify">Software Verification</a>
+<a href="#inspection-section">Code Quality</a>
+<a href="/docs" target="_blank" rel="noopener">
+API Documentation
+</a>
+</nav>
+<main><h1>DevResearch AI</h1><p>Local repository intelligence prototype</p>
+<section id="dr-overview"><h2>Repository Overview</h2><label for="repo">Public GitHub repository</label><input id="repo" value="https://github.com/pallets/itsdangerous"><label for="limit">Maximum source files (1–50)</label><input id="limit" type="number" min="1" max="50" value="20"><button id="analyze">Analyze Repository</button><div id="stats" style="margin-top:16px"></div><pre id="report" hidden></pre></section>
+<section id="graph-explorer">
+<h2>Interactive Repository Graph</h2>
+<p>Analyze a repository above, then select a file or symbol to explore its connections.</p>
+<div class="kg-controls">
+<div><label for="kg-search">Find a node</label><input id="kg-search" placeholder="File path, class or function" disabled></div>
+<div><label for="kg-select">Focus node</label><select id="kg-select" disabled><option value="">File overview</option></select></div>
+<div><label for="kg-relation">Relationship</label><select id="kg-relation" disabled><option value="">All relationships</option><option>defines</option><option>contains</option><option>imports</option><option>calls</option></select></div>
+</div>
+<button id="kg-reset" disabled>File Overview</button><button id="dr-export-graph" disabled>Download Graph JSON</button>
+<div id="kg-message" role="status">No repository analyzed yet.</div>
+<div class="kg-legend"><span style="color:#93c5fd">● Files</span><span style="color:#c4b5fd">● Classes</span><span style="color:#86efac">● Functions</span></div>
+<div id="kg-canvas" tabindex="0" aria-label="Scrollable repository graph"><svg id="kg-svg" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive repository relationships"></svg></div>
+<div id="kg-details" aria-live="polite"></div>
+<small>Arrows show static relationships. Function call edges are possible targets, not proven runtime calls. File overview shows import edges; focus a node to see its immediate neighbors.</small>
+</section>
+<section id="dr-search"><h2>Semantic Code Search</h2><label for="query">Ask a question about the code</label><input id="query" value="How does signature verification work?"><button id="search">Search Code</button> <button id="ask">Source Evidence</button> <button id="generate">Ask Generative AI</button><div id="results"></div></section><section id="dr-verify"><h2>Repository Verification</h2><p>Static checks of the retrieved files; not a test run or security audit.</p><button id="verify">Verify Repository</button> <button id="download" disabled>Download Report</button><div id="verification"></div></section><section id="inspection-section"><h2>Code Quality Review</h2><p>Potential coding issues and suggestions from static Python checks.</p><button id="inspect">Find Potential Bugs</button> <button id="download-inspection" disabled>Download Findings</button><div id="inspection"></div></section><p id="status" role="status" aria-live="polite">Ready.</p><small>Static call matches are candidates, not guaranteed runtime relationships. Search uses a local general-purpose embedding model.</small></main>
+<script>
+let savedReport=null;
+const byId=id=>document.getElementById(id);
+function element(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
+async function run(action){
+ const status=byId('status'), buttons=[byId('analyze'),byId('search'),byId('ask'),byId('generate'),byId('verify'),byId('inspect')];
+ const body={repository_url:byId('repo').value.trim(),max_files:Number(byId('limit').value)};
+ if(action==='search'||action==='ask'||action==='generate'){body.query=byId('query').value.trim();body.top_k=5;if(!body.query){status.textContent='Enter a search question.';return;}}
+ if(!Number.isInteger(body.max_files)||body.max_files<1||body.max_files>50){status.textContent='Choose 1–50 source files.';return;}
+ buttons.forEach(b=>b.disabled=true);status.textContent='Processing repository…';
+ if(action==='parse')window.devResearchGraphReset();
+ if(action==='search'||action==='ask'||action==='generate')byId('results').replaceChildren();else if(action==='verify'){byId('verification').replaceChildren();savedReport=null;byId('download').disabled=true;}else{byId('stats').replaceChildren();byId('report').hidden=true;}
+ try{
+  const response=await fetch('/api/repository/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const data=await response.json();if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:JSON.stringify(data.detail||data));
+  if(action==='parse'){
+   window.devResearchGraphLoad(data);
+   const c=data.call_graph||{},g=data.knowledge_graph||{},r=data.call_resolution||{};
+   const metrics={'Files':data.total_parsed,'Skipped':data.total_skipped,'Functions':c.total_functions,'Calls':c.total_calls,'Graph nodes':g.total_nodes,'Graph edges':g.total_edges,'Resolved candidates':r.total_resolved};
+   for(const [key,value] of Object.entries(metrics)){const card=element('div',key);card.className='stat';card.append(element('strong',value??'—'));byId('stats').append(card);}
+   const errors=(data.files||[]).filter(f=>f.syntax_errors===true).map(f=>f.file_path);
+   byId('report').textContent=JSON.stringify({repository:data.repository,syntax_error_files:errors,unresolved_calls:r.total_unresolved,ambiguous_calls:r.total_ambiguous,graph_relationships:g.edge_types},null,2);byId('report').hidden=false;
+  }else if(action==='verify'){
+   savedReport=data;byId('download').disabled=false;
+   const area=byId('verification');
+   for(const c of data.checks||[]){const a=element('article','');a.append(element('strong',c.status.toUpperCase()+' — '+c.name),element('p',c.details));area.append(a);}
+   area.append(element('pre',JSON.stringify(data.call_resolution,null,2)),element('p',data.limitations));
+  }else if(action==='ask'||action==='generate'){
+   const area=byId('results');area.append(element('h3',action==='generate'?'AI-generated answer':'Source-based answer'),element('pre',data.answer),element('p',data.limitations),element('p',`Searched ${data.total_chunks} chunks · ${data.total_skipped??0} files skipped`));
+   for(const item of data.evidence||[]){const a=element('article','');a.append(element('strong',`${item.file_path} · Lines ${item.start_line}–${item.excerpt_end_line}`),element('p',`Similarity: ${item.score}`),element('pre',item.content));area.append(a);}
+  }else{
+   const area=byId('results');area.append(element('p',`Searched ${data.total_chunks} chunks · ${data.total_skipped??0} files skipped`));
+   for(const item of data.results||[]){const a=element('article','');a.append(element('strong',`${item.file_path} · Lines ${item.start_line}–${item.end_line}`),element('p',`Similarity: ${item.score}`),element('pre',item.content));area.append(a);}
+   if(!(data.results||[]).length)area.append(element('p','No code chunks found.'));
+  }
+  status.textContent='Completed.';
+ }catch(e){status.textContent='Error: '+e.message;}finally{buttons.forEach(b=>b.disabled=false);}
+}
+byId('analyze').onclick=()=>run('parse');byId('search').onclick=()=>run('search');byId('ask').onclick=()=>run('ask');byId('generate').onclick=()=>run('generate');byId('verify').onclick=()=>run('verify');
+byId('download').onclick=()=>{if(!savedReport)return;const u=URL.createObjectURL(new Blob([JSON.stringify(savedReport,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='devresearch-verification.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+
+let inspectionReport=null;
+byId('inspect').onclick=async()=>{
+ const status=byId('status'), area=byId('inspection'), buttons=[...document.querySelectorAll('button')];
+ const previous=buttons.map(b=>b.disabled);
+ const body={repository_url:byId('repo').value.trim(),max_files:Number(byId('limit').value)};
+ if(!Number.isInteger(body.max_files)||body.max_files<1||body.max_files>50){status.textContent='Choose 1–50 source files.';return;}
+ buttons.forEach(b=>b.disabled=true);inspectionReport=null;area.replaceChildren();status.textContent='Inspecting source files…';
+ try{
+  const response=await fetch('/api/repository/inspect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const data=await response.json();if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:JSON.stringify(data.detail||data));
+  inspectionReport=data;
+  area.append(element('h3',`${data.total_findings} potential findings`),element('p',`${data.python_files_checked} Python files checked · ${data.total_skipped} files skipped during retrieval · ${(data.python_files_unparsed||[]).length} unparsed`));
+  for(const f of data.findings||[]){const a=element('article','');a.append(element('strong',`${f.priority.toUpperCase()} · ${f.rule} · ${f.file_path}:${f.line??'?'}`),element('p',f.message),element('p','Suggestion: '+f.suggestion));area.append(a);}
+  if(!data.total_findings)area.append(element('p','No findings from the implemented rules.'));
+  area.append(element('p',data.limitations));status.textContent='Inspection completed.';
+ }catch(e){status.textContent='Error: '+e.message;}finally{buttons.forEach((b,i)=>b.disabled=previous[i]);byId('download-inspection').disabled=!inspectionReport;}
+};
+byId('download-inspection').onclick=()=>{if(!inspectionReport)return;const u=URL.createObjectURL(new Blob([JSON.stringify(inspectionReport,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='devresearch-findings.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+</script>
+<script id="kg-script">
+(()=>{
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+const sel=$('kg-select'), query=$('kg-search'), rel=$('kg-relation'), svg=$('kg-svg'), detail=$('kg-details'), msg=$('kg-message');
+let graph=null, index=new Map(), focus='', repo='';
+const colors={file:'#93c5fd',class:'#c4b5fd',function:'#86efac'};
+function html(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
+function S(tag,attrs={},text){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;}
+function label(n){return n.type==='file'?n.file_path:n.name+' — '+n.file_path;}
+function options(){const term=query.value.trim().toLowerCase();sel.replaceChildren(new Option('File overview',''));if(focus&&index.has(focus)&&!label(index.get(focus)).toLowerCase().includes(term))sel.append(new Option(label(index.get(focus)),focus));for(const n of index.values()){if(label(n).toLowerCase().includes(term))sel.append(new Option(label(n),n.id));}sel.value=focus;}
+function choose(id){focus=index.has(id)?id:'';options();draw();}
+function reset(){graph=null;index=new Map();focus='';repo='';query.value='';rel.value='';options();for(const id of ['kg-search','kg-select','kg-relation','kg-reset'])$(id).disabled=true;svg.replaceChildren();svg.setAttribute('width','1');svg.setAttribute('height','1');detail.replaceChildren();msg.textContent='Analyze a repository to populate the graph.';}
+window.devResearchGraphReset=reset;
+window.devResearchGraphLoad=(data)=>{reset();const g=data.knowledge_graph;if(!g||!Array.isArray(g.nodes)||!Array.isArray(g.edges)){msg.textContent='No graph returned.';return;}graph=g;repo=data.repository||'Repository';index=new Map(g.nodes.map(n=>[n.id,n]));for(const id of ['kg-search','kg-select','kg-relation','kg-reset'])$(id).disabled=false;options();draw();};
+function draw(){if(!graph)return;svg.replaceChildren();detail.replaceChildren();const edges=graph.edges.filter(e=>index.has(e.source)&&index.has(e.target)&&(!rel.value||e.type===rel.value));const incident=focus?edges.filter(e=>e.source===focus||e.target===focus):[];let ids=focus?[focus,...new Set(incident.map(e=>e.source===focus?e.target:e.source).filter(id=>id!==focus))]:[...index.values()].filter(n=>n.type==='file').map(n=>n.id);const available=ids.length;ids=ids.slice(0,60);const shown=new Set(ids);const visible=edges.filter(e=>shown.has(e.source)&&shown.has(e.target)&&(focus?(e.source===focus||e.target===focus):e.type==='imports'));
+msg.textContent=repo+' · '+index.size+' total nodes · '+graph.edges.length+' total edges · Showing '+ids.length+' of '+available+' view nodes and '+visible.length+' edges'+(available>60?' (view capped at 60; search to focus other nodes)':'');
+if(!ids.length){svg.setAttribute('width','1');svg.setAttribute('height','1');return;}
+const W=900, cols=3, dx=285, dy=94, left=22, top=24, nw=245, nh=55, H=Math.max(140,Math.ceil(ids.length/cols)*dy+30);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const defs=S('defs'), marker=S('marker',{id:'kg-arrow',markerWidth:8,markerHeight:8,refX:7,refY:3,orient:'auto',markerUnits:'userSpaceOnUse'});marker.append(S('path',{d:'M0,0 L7,3 L0,6 Z',fill:'#94a3b8'}));defs.append(marker);svg.append(defs);
+const pos=new Map(ids.map((id,i)=>[id,{x:left+(i%cols)*dx,y:top+Math.floor(i/cols)*dy}]));
+const groups=new Map();for(const e of visible){const key=JSON.stringify([e.source,e.target]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e);}
+for(const es of groups.values()){const e=es[0],a=pos.get(e.source),b=pos.get(e.target);let d;if(e.source===e.target){d=`M${a.x+nw-35} ${a.y} C${a.x+nw+25} ${a.y-24},${a.x+nw+30} ${a.y+24},${a.x+nw} ${a.y+18}`;}else if(a.y===b.y){const right=b.x>a.x,x1=a.x+(right?nw:0),x2=b.x+(right?0:nw);d=`M${x1} ${a.y+nh/2} Q${(x1+x2)/2} ${a.y-10} ${x2} ${b.y+nh/2}`;}else{const down=b.y>a.y,x1=a.x+nw/2,x2=b.x+nw/2,y1=a.y+(down?nh:0),y2=b.y+(down?0:nh);d=`M${x1} ${y1} C${x1} ${(y1+y2)/2},${x2} ${(y1+y2)/2},${x2} ${y2}`;}
+const path=S('path',{d,fill:'none',stroke:'#94a3b8','stroke-width':1.5,opacity:0.75,'marker-end':'url(#kg-arrow)'});path.append(S('title',{},es.map(x=>x.type+(x.line?' · line '+x.line:'')).join(', ')));svg.append(path);}
+for(const id of ids){const n=index.get(id),p=pos.get(id),color=colors[n.type]||'#cbd5e1';const node=S('g',{class:'kg-node',tabindex:0,role:'button','aria-label':label(n)});node.append(S('title',{},label(n)),S('rect',{x:p.x,y:p.y,width:nw,height:nh,rx:8,fill:id===focus?'#29466b':'#18273c',stroke:color,'stroke-width':id===focus?2.5:1.2}));const name=n.name||n.file_path||id;node.append(S('text',{x:p.x+12,y:p.y+22,fill:'#e5eaf4','font-size':13},name.length>30?name.slice(0,27)+'…':name),S('text',{x:p.x+12,y:p.y+41,fill:color,'font-size':11},n.type+(n.start_line?' · line '+n.start_line:'')));node.addEventListener('click',()=>choose(id));node.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();choose(id);sel.focus();}});svg.append(node);}
+if(focus){const n=index.get(focus);detail.append(html('h3',n.name||n.id),html('p',n.file_path+(n.start_line?' · lines '+n.start_line+'–'+n.end_line:'')),html('p',incident.length+' matching relationship records. Select a connected node below.'));const list=html('div','');list.className='kg-details-list';for(const e of incident){const id=e.source===focus?e.target:e.source;const button=html('button',(e.source===focus?'Outgoing ':'Incoming ')+e.type+' · '+label(index.get(id))+(e.line?' · call line '+e.line:''));button.onclick=()=>choose(id);list.append(button);}detail.append(list);}
+}
+query.addEventListener('input',options);sel.addEventListener('change',()=>choose(sel.value));rel.addEventListener('change',draw);$('kg-reset').onclick=()=>{query.value='';rel.value='';choose('');};reset();
+})();
+</script>
+
+<script id="dr-polish-script">
+(()=>{
+const button=document.getElementById("dr-export-graph");
+let snapshot=null;
+const load=window.devResearchGraphLoad;
+const reset=window.devResearchGraphReset;
+
+window.devResearchGraphReset=function(...args){
+    snapshot=null;
+    button.disabled=true;
+    return reset.apply(this,args);
+};
+
+window.devResearchGraphLoad=function(data){
+    const result=load.call(this,data);
+    if(data && data.knowledge_graph){
+        snapshot={
+            repository:data.repository,
+            knowledge_graph:data.knowledge_graph
+        };
+        button.disabled=false;
+    }
+    return result;
+};
+
+button.addEventListener("click",()=>{
+    if(!snapshot)return;
+    const blob=new Blob(
+        [JSON.stringify(snapshot,null,2)],
+        {type:"application/json"}
+    );
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;
+    a.download="devresearch-knowledge-graph.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+})();
+</script>
+</body></html>
